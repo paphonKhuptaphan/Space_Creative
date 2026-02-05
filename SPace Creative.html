@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Space Design Portfolio - 25 Pages</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Sarabun:ital,wght@0,200;0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0d17;
+            --paper-color: #15192b; 
+            --text-color: #d0d6e0;
+            --accent-color: #00f2ff; /* Sci-fi Cyan */
+            --accent-secondary: #ff0055; /* Alert Red */
+            --page-width: 100%;
+            --page-max-width: 500px;
+            --font-header: 'Rajdhani', sans-serif;
+            --font-body: 'Sarabun', sans-serif;
+            --book-shadow: 0 0 30px rgba(0, 242, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background-color: #000;
+            background-image: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000 100%);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: var(--font-body);
+            color: var(--text-color);
+            overflow: hidden;
+        }
+
+        /* Stars Background Effect */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .book-container {
+            width: var(--page-width);
+            max-width: var(--page-max-width);
+            height: 92vh;
+            max-height: 850px;
+            background-color: var(--paper-color);
+            box-shadow: var(--book-shadow);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        .content-area {
+            flex: 1;
+            overflow-y: hidden;
+            position: relative;
+            height: 100%;
+        }
+
+        .page {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: none;
+            flex-direction: column;
+            padding: 40px 30px;
+            background-color: var(--paper-color);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .page.active {
+            display: flex;
+            opacity: 1;
+            z-index: 10;
+        }
+
+        /* Typography & UI Elements */
+        h1, h2, h3 { 
+            font-family: var(--font-header); 
+            margin: 0; 
+            color: #fff; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        p { 
+            font-size: 15px; 
+            line-height: 1.8; 
+            text-align: justify; 
+            margin-bottom: 1rem; 
+            color: #aab; 
+            font-weight: 300;
+        }
+
+        .chapter-number {
+            font-size: 4rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.05);
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            line-height: 1;
+            font-family: var(--font-header);
+        }
+        
+        .chapter-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 15px;
+            margin-bottom: 25px;
+            color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+        }
+
+        .section-header {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        /* Gallery Grid Styles */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 15px;
+            width: 100%;
+            height: 100%;
+            margin-top: 10px;
+        }
+        .gallery-item {
+            position: relative;
+            border: 1px solid #333;
+            border-radius: 4px;
+            overflow: hidden;
+            background: #000;
+            transition: all 0.3s ease;
+        }
+        .gallery-item:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+        .gallery-item:hover .gallery-img {
+            opacity: 1;
+        }
+        .gallery-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: #fff;
+            padding: 10px 10px 5px;
+            font-size: 0.8rem;
+            font-family: var(--font-header);
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover .gallery-label {
+            transform: translateY(0);
+        }
+
+        /* Image Placeholder for Space Objects (Original) */
+        .space-placeholder {
+            width: 100%;
+            height: 100%;
+            border: 1px solid #333;
+            background: radial-gradient(circle at center, #1e2336 0%, #0f111a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: #556;
+            margin: auto 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Grid overlay effect */
+        .space-placeholder::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 242, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .placeholder-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+            opacity: 0.7;
+            text-shadow: 0 0 15px var(--accent-color);
+        }
+        .placeholder-text {
+            font-family: var(--font-header);
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #fff;
+            z-index: 2;
+        }
+        .placeholder-sub {
+            font-size: 0.9rem;
+            margin-top: 8px;
+            color: var(--accent-color);
+            z-index: 2;
+        }
+        .placeholder-note {
+            margin-top: 15px;
+            font-size: 11px;
+            color: #667;
+            font-style: italic;
+            z-index: 2;
+        }
+
+        /* Navigation */
+        .nav-touch {
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 15%;
+            z-index: 50;
+            cursor: pointer;
+        }
+        .nav-prev { left: 0; }
+        .nav-next { right: 0; }
+
+        .page-footer {
+            position: absolute;
+            bottom: 20px;
+            left: 0; right: 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #445;
+            font-family: var(--font-header);
+            letter-spacing: 2px;
+        }
+
+        /* Cover */
+        .cover-page {
+            background: linear-gradient(135deg, #0b0d17 0%, #1a1f35 100%);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 2px solid var(--accent-color);
+        }
+        .cover-graphic {
+            width: 140px; height: 140px;
+            border-radius: 50%;
+            border: 2px dashed var(--accent-color);
+            position: relative;
+            margin-bottom: 40px;
+            animation: rotate 20s linear infinite;
+        }
+        .cover-graphic::before {
+            content: ''; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border-radius: 50%; border: 1px solid rgba(0,242,255,0.3);
+        }
+        @keyframes rotate { 100% { transform: rotate(360deg); } }
+
+        .cover-title { font-size: 3rem; margin-bottom: 5px; color: #fff; text-shadow: 0 0 10px var(--accent-color); line-height: 1;}
+        .cover-subtitle { font-size: 1.2rem; color: #889; letter-spacing: 4px; margin-bottom: 30px; font-weight: 300; }
+        .cover-name { font-size: 1.4rem; color: var(--accent-color); font-weight: 600; padding: 10px 30px; border: 1px solid var(--accent-color); display: inline-block; }
+        
+        /* TOC */
+        .toc-list { margin-top: 20px; }
+        .toc-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #2a2f45;
+            padding-bottom: 5px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .toc-row:hover { color: var(--accent-color); padding-left: 10px; }
+        .toc-label { font-size: 1rem; }
+        .toc-page { font-family: var(--font-header); font-weight: 600; color: var(--accent-color); }
+
+        /* Print Styles */
+        @media print {
+            @page { size: A5; margin: 0; }
+            body { background: white; -webkit-print-color-adjust: exact; }
+            .book-container { 
+                box-shadow: none; height: auto; width: 100%; max-width: none; 
+                background-color: #fff; border: none;
+            }
+            .page { 
+                position: relative; display: flex !important; 
+                opacity: 1 !important; page-break-after: always; 
+                height: 100vh; background-color: #fff !important; color: #000 !important;
+                padding: 40px !important;
+            }
+            /* Adjust colors for print on white paper */
+            h1, h2, h3, .section-header { color: #000 !important; text-shadow: none !important; }
+            p { color: #333 !important; }
+            .space-placeholder { border: 2px dashed #ccc; background: #eee !important; color: #555 !important; }
+            .space-placeholder::after { display: none; }
+            .gallery-img { opacity: 1 !important; border: 1px solid #000; }
+            .gallery-item { border: none !important; box-shadow: none !important; }
+            .chapter-number { color: #eee !important; }
+            .nav-touch, .pdf-btn { display: none; }
+            .cover-page { background: #fff !important; border: 5px solid #000; }
+            .cover-title { color: #000 !important; }
+            .cover-graphic { border-color: #000; }
+            .placeholder-icon { color: #333 !important; text-shadow: none; }
+            .placeholder-text, .placeholder-sub { color: #000 !important; }
+        }
+        
+        .pdf-btn {
+            position: fixed; bottom: 20px; right: 20px; z-index: 100;
+            background: var(--accent-color); color: #000; border: none;
+            padding: 12px 24px; border-radius: 4px; cursor: pointer;
+            box-shadow: 0 0 15px rgba(0,242,255,0.4); font-weight: 700;
+            font-family: var(--font-header); text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .pdf-btn:hover { background: #fff; }
+    </style>
+</head>
+<body>
+
+<button class="pdf-btn" onclick="window.print()">Print PDF</button>
+
+<div class="book-container">
+    <div class="nav-touch nav-prev" onclick="changePage(-1)"></div>
+    <div class="nav-touch nav-next" onclick="changePage(1)"></div>
+
+    <div class="content-area">
+
+        <!-- P1: ปกหน้า -->
+        <div class="page active cover-page" id="p1">
+            <div class="cover-graphic"></div>
+            <h1 class="cover-title">SPACE<br>OBJECTS</h1>
+            <div class="cover-subtitle">CONCEPT DESIGN PORTFOLIO</div>
+            <div class="cover-name">Paphonkhuptaphan</div>
+            <div style="margin-top: 40px; font-size: 0.8rem; color: #667;">
+                MODELING &bull; DESIGN &bull; RENDERING
+            </div>
+        </div>
+
+        <!-- P2: คำนำ -->
+        <div class="page" id="p2">
+            <div class="chapter-number">00</div>
+            <h2 class="chapter-title">PREFACE</h2>
+            <p>อวกาศคือพรมแดนสุดท้ายที่ท้าทายจินตนาการของมนุษย์ การออกแบบวัตถุเพื่อใช้ในอวกาศจึงต้องผสมผสานระหว่าง "วิศวกรรม" และ "ศิลปะ" เข้าด้วยกัน</p>
+            <p>หนังสือเล่มนี้รวบรวมแนวคิดการออกแบบวัตถุอวกาศ 6 ประเภทหลัก ได้แก่ ดาวเทียม, ยานอวกาศ, สถานีอวกาศ, ดาวเคราะห์, หมวกอวกาศ และแผงโซลาร์เซลล์ โดยนำเสนอผ่านโมเดล 3 มิติ เพื่อแสดงให้เห็นถึงรายละเอียดโครงสร้างและฟังก์ชันการใช้งานที่สมจริง</p>
+            <p>ข้าพเจ้าหวังว่าผลงานชุดนี้จะสะท้อนมุมมองความเป็นไปได้ใหม่ๆ ในโลกไซไฟและการสำรวจอวกาศ</p>
+            <div class="page-footer">PAGE 02</div>
+        </div>
+
+        <!-- P3: สารบัญ -->
+        <div class="page" id="p3">
+            <div class="chapter-number">IDX</div>
+            <h2 class="chapter-title">INDEX</h2>
+            <div class="toc-list">
+                <div class="toc-row" onclick="goToPage(4)"><span class="toc-label">01. Introduction</span><span class="toc-page">04</span></div>
+                <div class="toc-row" onclick="goToPage(6)"><span class="toc-label">02. Satellite (ดาวเทียม)</span><span class="toc-page">06</span></div>
+                <div class="toc-row" onclick="goToPage(9)"><span class="toc-label">03. Spacecraft (ยานอวกาศ)</span><span class="toc-page">09</span></div>
+                <div class="toc-row" onclick="goToPage(12)"><span class="toc-label">04. Space Station (สถานีอวกาศ)</span><span class="toc-page">12</span></div>
+                <div class="toc-row" onclick="goToPage(15)"><span class="toc-label">05. Solar Array (แผงโซลาร์เซลล์)</span><span class="toc-page">15</span></div>
+                <div class="toc-row" onclick="goToPage(17)"><span class="toc-label">06. Space Helmet (หมวกอวกาศ)</span><span class="toc-page">17</span></div>
+                <div class="toc-row" onclick="goToPage(19)"><span class="toc-label">07. Imaginary Planet (ดาวเคราะห์)</span><span class="toc-page">19</span></div>
+                <div class="toc-row" onclick="goToPage(22)"><span class="toc-label">08. Summary & Gallery</span><span class="toc-page">22</span></div>
+                <div class="toc-row" onclick="goToPage(24)"><span class="toc-label">09. Bibliography</span><span class="toc-page">24</span></div>
+            </div>
+            <div class="page-footer">PAGE 03</div>
+        </div>
+
+        <!-- P4: บทนำ -->
+        <div class="page" id="p4">
+            <div class="chapter-number">01</div>
+            <h2 class="chapter-title">INTRODUCTION</h2>
+            <div class="section-header">การออกแบบสู่อวกาศ</div>
+            <p>การออกแบบวัตถุอวกาศ (Space Object Design) มีหัวใจสำคัญคือ Form Follows Function หรือรูปลักษณ์ต้องสอดคล้องกับหน้าที่การใช้งาน ในสภาวะสุญญากาศที่ไร้แรงต้านอากาศ รูปทรงไม่จำเป็นต้องลู่ลม (Aerodynamic) เสมอไป</p>
+            <p>ความท้าทายคือการออกแบบให้ดูน่าเชื่อถือ (Believable) โดยคำนึงถึงวัสดุที่ทนรังสี การจัดการความร้อน และระบบแรงขับเคลื่อน ซึ่งเป็นพื้นฐานสำคัญของงาน Concept Art สาย Sci-Fi</p>
+            <div class="page-footer">PAGE 04</div>
+        </div>
+        <!-- P5: ภาพประกอบบทนำ -->
+        <div class="page" id="p5">
+            <div class="space-placeholder">
+                <div class="placeholder-icon">🌌</div>
+                <div class="placeholder-text">Concept Art Overview</div>
+                <div class="placeholder-sub">Mood & Tone of Space</div>
+                <div class="placeholder-note">(พื้นที่สำหรับภาพรวมของจักรวาลหรือธีมงาน)</div>
+            </div>
+            <div class="page-footer">PAGE 05</div>
+        </div>
+
+        <!-- TOPIC 1: ดาวเทียม -->
+        <div class="page" id="p6">
+            <div class="chapter-number">02</div>
+            <h2 class="chapter-title">SATELLITE</h2>
+            <div class="section-header">รูปทรงและส่วนประกอบ</div>
+            <p>ดาวเทียมประกอบด้วยส่วนหลักคือ "Bus" หรือตัวถังที่บรรจุระบบคอมพิวเตอร์ และ "Payload" หรืออุปกรณ์ภารกิจ เช่น กล้อง หรือเสาสัญญาณ รูปทรงมักเป็นเหลี่ยมมุมเพื่อสะดวกต่อการติดตั้งแผงวงจรและฉนวนกันความร้อน (Gold Foil)</p>
+            <div class="section-header">หน้าที่การใช้งาน</div>
+            <p>ทำหน้าที่สื่อสารโทรคมนาคม สำรวจทรัพยากรโลก หรือสังเกตการณ์ทางดาราศาสตร์ การออกแบบตำแหน่งเสาอากาศ (Antenna) จึงสำคัญมากเพื่อให้ส่งสัญญาณได้รอบทิศทาง</p>
+            <div class="page-footer">PAGE 06</div>
+        </div>
+        <!-- P7: ภาพดาวเทียม -->
+        <div class="page" id="p7">
+            <div class="space-placeholder">
+                <div class="placeholder-icon">🛰️</div>
+                <div class="placeholder-text">Satellite Render</div>
+                <div class="placeholder-sub">Full Body Shot</div>
+                <div class="placeholder-note">(ภาพเรนเดอร์ดาวเทียมเต็มตัวเห็นแผงรับสัญญาณ)</div>
+            </div>
+            <div class="page-footer">PAGE 07</div>
+        </div>
+        <!-- P8: ภาพเจาะรายละเอียดดาวเทียม -->
+        <div class="page" id="p8">
+            <div class="space-placeholder">
+                <div class="placeholder-icon">🔍</div>
+                <div class="placeholder-text">Detail Shot : Sensors</div>
+                <div class="placeholder-sub">Close-up on Instruments</div>
+                <div class="placeholder-note">(ภาพซูมรายละเอียดเซนเซอร์หรือเลนส์กล้อง)</div>
+            </div>
+            <div class="page-footer">PAGE 08</div>
+        </div>
+
+        <!-- TOPIC 2: ยานอวกาศ -->
+        <div class="page" id="p9">
+            <div class="chapter-number">03</div>
+            <h2 class="chapter-title">SPACECRAFT</h2>
+            <div class="section-header">แนวคิดการออกแบบ</div>
+            <p>ยานลำนี้ออกแบบสำหรับการขนส่งระยะไกล (Deep Space Transport) เน้นโครงสร้างโมดูลาร์ที่สามารถปรับเปลี่ยนตู้สินค้าได้ ส่วนหน้ายานออกแบบให้มีเกราะหนาเพื่อป้องกันอุกกาบาตขนาดเล็ก</p>
+            <div class="section-header">ระบบขับเคลื่อน</div>
+            <p>ใช้เครื่องยนต์ Ion Thrusters ขนาดใหญ่ท้ายยาน ซึ่งให้แรงขับต่ำแต่ต่อเนื่องยาวนาน รูปทรงท่อไอพ่นมีการออกแบบให้เรืองแสงสีฟ้าเพื่อสื่อถึงพลังงานสะอาด</p>
+            <div class="page-footer">PAGE 09</div>
+        </div>
+        <!-- P10: ภาพยาน -->
+        <div class="page" id="p10">
+            <div class="space-placeholder">
+                <div class="placeholder-icon">🚀</div>
+                <div class="placeholder-text">Spacecraft Design</div>
+                <div class="placeholder-sub">Perspective View</div>
+                <div class="placeholder-note">(ภาพยานอวกาศมุมเปอร์สเปคทีฟกำลังเคลื่อนที่)</div>
+            </div>
+            <div class="page-footer">PAGE 10</div>
+        </div>
+        <!-- P11: ภาพเจาะท้ายยาน -->
+        <div class="page" id="p11">
+            <div class="space-placeholder">
+                <div class="placeholder-icon">🔥</div>
+                <div class="placeholder-text">Engine Thrusters</div>
+                <div class="placeholder-sub">Rear View Detail</div>
+                <div class="placeholder-note">(ภาพเจาะรายละเอียดท่อไอพ่นและแสงไฟท้ายยาน)</div>
+            </div>
+            <div class="page-footer">PAGE 11</div>
+        </div>
+
+        <!-- TOPIC 3: สถานีอวกาศ -->
+        <div class="page" id="p12">
+            <div class="chapter-number">04</div>
+            <h2 class="chapter-title">SPACE STATION</h2>
+            <div class="section-header">รูปทรงและโครงสร้าง</div>
+            <p>สถานีอวกาศออกแบบในรูปทรงวงแหวน (Toroidal) เพื่อสร้างแรงโน้มถ่วงจำลองจากการหมุนเหวี่ยง (Centrifugal Force) ตรงกลางเป็นแกนหลักสำหรับการจอดเทียบท่าของยานอวกาศ</p>
+            <div class="section-header">พื้นที่อยู่อาศัย</div>
+            <p>ภายในวงแหวนแบ่งเป็นโซนที่พักอาศัยและโซนเพาะปลูกพืชเพื่อผลิตออกซิเจน การออกแบบภายนอกเน้นหน้าต่างบานใหญ่เพื่อลดความเครียดของลูกเรือ</p>
+            <div class="page-footer">PAGE 12</div>
+        </div>
+        <!-- P13: ภาพสถานี -->
+        <div class="page" id="p13">
+            <div class="space-placeholder">
+                <div class="placeholder-icon">🎡</div>
+                <div class="placeholder-text">Space Station</div>
+                <div class="placeholder-sub">Orbital View</div>
+                <div class="placeholder-note">(ภาพสถานีอวกาศลอยอยู่เหนือวงโคจรโลก)</div>
+            </div>
+            <div class="page-footer">PAGE 13</div>
+        </div>
+        <!-- P14: ภาพเจาะ Docking Port -->
+        <div class="page" id="p14">
+            <div class="space-placeholder">
+                <div class="placeholder-icon">⚓</div>
+                <div class="placeholder-text">Docking Port</div>
+                <div class="placeholder-sub">Mechanism Detail</div>
+                <div class="placeholder-note">(ภาพจุดเชื่อมต่อยาน หรือ แขนกล)</div>
+            </div>
+            <div class="page-footer">PAGE 14</div>
+        </div>
+
+        <!-- TOPIC 4: แผงโซลาร์ -->
+        <div class="page" id="p15">
+            <div class="chapter-number">05</div>
+            <h2 class="chapter-title">SOLAR ARRAY</h2>
+            <div class="section-header">หน้าที่และกลไก</div>
+            <p>แหล่งพลังงานหลักของวัตถุอวกาศ ออกแบบให้มีลักษณะพับเก็บได้แบบ Origami เพื่อประหยัดพื้นที่ขณะขนส่ง และกางออกได้กว้างที่สุดเมื่อสู่อวกาศ</p>
+            <p>พื้นผิววัสดุเป็น Photovoltaic Cells สีน้ำเงินเข้มหรือดำเพื่อดูดซับแสงอาทิตย์ได้สูงสุด โครงสร้างยึดจับต้องเบาแต่แข็งแรงเพื่อต้านทานแรงสั่นสะเทือน</p>
+            <div class="page-footer">PAGE 15</div>
+        </div>
+        <!-- P16: ภาพโซลาร์ -->
+        <div class="page" id="p16">
+            <div class="space-placeholder">
+                <div class="placeholder-icon">☀️</div>
+                <div class="placeholder-text">Solar Panels</div>
+                <div class="placeholder-sub">Deployment Sequence</div>
+                <div class="placeholder-note">(ภาพแผงโซลาร์เซลล์ขนาดใหญ่สะท้อนแสงอาทิตย์)</div>
+            </div>
+            <div class="page-footer">PAGE 16</div>
+        </div>
+
+        <!-- TOPIC 5: หมวกอวกาศ -->
+        <div class="page" id="p17">
+            <div class="chapter-number">06</div>
+            <h2 class="chapter-title">SPACE HELMET</h2>
+            <div class="section-header">การออกแบบเพื่อความอยู่รอด</div>
+            <p>หมวกนิรภัยออกแบบรูปทรง Aerodynamic เล็กน้อยเพื่อความคล่องตัว ภายในมีระบบ HUD (Head-Up Display) บอกค่าออกซิเจนและแผนที่</p>
+            <p>ส่วนกระจกหน้า (Visor) เคลือบสารกันรังสียูวีและแสงจ้า ด้านข้างมีไฟฉายและกล้องติดหมวกเพื่อบันทึกภารกิจ ระบบท่ออากาศเชื่อมต่อที่ด้านหลังคอเพื่อความสมดุล</p>
+            <div class="page-footer">PAGE 17</div>
+        </div>
+        <!-- P18: ภาพหมวก -->
+        <div class="page" id="p18">
+            <div class="space-placeholder">
+                <div class="placeholder-icon">👨‍🚀</div>
+                <div class="placeholder-text">Helmet Design</div>
+                <div class="placeholder-sub">Character Prop</div>
+                <div class="placeholder-note">(ภาพหมวกอวกาศพร้อมแสงสะท้อนบนกระจกหน้า)</div>
+            </div>
+            <div class="page-footer">PAGE 18</div>
+        </div>
+
+        <!-- TOPIC 6: ดาวเคราะห์ -->
+        <div class="page" id="p19">
+            <div class="chapter-number">07</div>
+            <h2 class="chapter-title">IMAGINARY PLANET</h2>
+            <div class="section-header">แนวคิดดาวเคราะห์ต่างมิติ</div>
+            <p>ดาวเคราะห์ "X-99" เป็นดาวแก๊สยักษ์ที่มีวงแหวนน้ำแข็ง พื้นผิวดาวมีพายุหมุนตลอดเวลาทำให้เกิดลวดลายของชั้นบรรยากาศที่สวยงามและน่ากลัว</p>
+            <p>การออกแบบพื้นผิวใช้เทคนิค Procedural Texture ในการสร้างรายละเอียดของภูเขาไฟและร่องลึก สภาพแสงเป็นแบบ Low Key เพื่อสื่อถึงระยะห่างจากดวงอาทิตย์</p>
+            <div class="page-footer">PAGE 19</div>
+        </div>
+        <!-- P20: ภาพดาว -->
+        <div class="page" id="p20">
+            <div class="space-placeholder">
+                <div class="placeholder-icon">🪐</div>
+                <div class="placeholder-text">Planet X-99</div>
+                <div class="placeholder-sub">Wide Shot</div>
+                <div class="placeholder-note">(ภาพดาวเคราะห์เต็มดวงเห็นวงแหวนและชั้นบรรยากาศ)</div>
+            </div>
+            <div class="page-footer">PAGE 20</div>
+        </div>
+        <!-- P21: ภาพพื้นผิว -->
+        <div class="page" id="p21">
+            <div class="space-placeholder">
+                <div class="placeholder-icon">🌋</div>
+                <div class="placeholder-text">Surface Texture</div>
+                <div class="placeholder-sub">Terrain Detail</div>
+                <div class="placeholder-note">(ภาพระยะใกล้ของพื้นผิวดาว หรือภูมิประเทศ)</div>
+            </div>
+            <div class="page-footer">PAGE 21</div>
+        </div>
+
+        <!-- P22: บทสรุป -->
+        <div class="page" id="p22">
+            <div class="chapter-number">08</div>
+            <h2 class="chapter-title">SUMMARY</h2>
+            <p>การสร้างสรรค์วัตถุอวกาศผ่านโปรแกรม 3D ช่วยให้เราเห็นภาพอนาคตที่ยังมาไม่ถึง การใส่ใจในรายละเอียดเล็กๆ น้อยๆ เช่น รอยถลอกบนยาน รอยนิ้วมือบนหมวก หรือแสงสะท้อนบนแผงโซลาร์ คือสิ่งที่ทำให้งาน CG มีชีวิต</p>
+            <p>ชุดผลงานนี้แสดงให้เห็นถึงทักษะในการขึ้นโมเดล (Modeling) การลงสีพื้นผิว (Texturing) และการจัดแสง (Lighting) เพื่อถ่ายทอดบรรยากาศของอวกาศอันเวิ้งว้าง</p>
+            <div class="page-footer">PAGE 22</div>
+        </div>
+
+        <!-- P23: Gallery รวม (Updated with Images) -->
+        <div class="page" id="p23">
+            <div class="chapter-number">08</div>
+            <h2 class="chapter-title" style="font-size: 1.5rem; margin-bottom: 15px;">COLLECTION GALLERY</h2>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/1Jv112nQ/Untitled-iss.png" alt="Space Station" class="gallery-img">
+                    <div class="gallery-label">SPACE STATION</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/9mBVBD9T/Untitled-plannet.png" alt="Planet X-99" class="gallery-img">
+                    <div class="gallery-label">PLANET SYSTEM</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/qMrxGbHb/Untitled-sattlelite.png" alt="Satellite" class="gallery-img">
+                    <div class="gallery-label">SATELLITE</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/pjNnMBpw/Untitled-solarcellpng.png" alt="Solar Array" class="gallery-img">
+                    <div class="gallery-label">SOLAR ARRAY</div>
+                </div>
+            </div>
+            
+            <div class="page-footer">PAGE 23</div>
+        </div>
+
+        <!-- P24: บรรณานุกรม -->
+        <div class="page" id="p24">
+            <div class="chapter-number">REF</div>
+            <h2 class="chapter-title">BIBLIOGRAPHY</h2>
+            <div style="margin-top: 30px; font-size: 0.9rem; color: #889;">
+                <p><strong>REFERENCE & INSPIRATION:</strong></p>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 10px;">• NASA Image Library (Structural References)</li>
+                    <li style="margin-bottom: 10px;">• SpaceX Starship Design Docs</li>
+                    <li style="margin-bottom: 10px;">• ISS Module Configuration Guide</li>
+                    <li style="margin-bottom: 10px;">• Sci-Fi Movie Props Database (2001: A Space Odyssey, Interstellar)</li>
+                </ul>
+
+                <p style="margin-top: 30px;"><strong>SOFTWARE USED:</strong></p>
+                <ul style="list-style: none; padding: 0;">
+                    <li>• Blender 3D (Modeling & Rendering)</li>
+                    <li>• Substance Painter (Texturing)</li>
+                    <li>• Photoshop (Post-Processing)</li>
+                </ul>
+            </div>
+            <div class="page-footer">PAGE 24</div>
+        </div>
+
+        <!-- P25: ปกหลัง -->
+        <div class="page" id="p25" style="background: #000; justify-content: center; align-items: center; text-align: center;">
+            <div style="font-size: 4rem; color: var(--accent-color);">🚀</div>
+            <h2 style="font-size: 1.5rem; margin: 20px 0; color: #fff;">EXPLORE THE UNKNOWN</h2>
+            <div style="width: 50px; height: 2px; background: var(--accent-color); margin: 20px auto;"></div>
+            <p style="color: #667; font-size: 0.9rem;">
+                Design Portfolio by Paphonkhuptaphan<br>
+                Contact: [Your Email / Social Media]
+            </p>
+            <div style="margin-top: 50px; font-size: 0.7rem; color: #333;">
+                &copy; 2024 All Rights Reserved.
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    let currentPage = 1;
+    const totalPages = 25;
+
+    function showPage(num) {
+        document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+        const target = document.getElementById(`p${num}`);
+        if(target) target.classList.add('active');
+    }
+
+    function changePage(dir) {
+        if (dir === 1 && currentPage < totalPages) currentPage++;
+        else if (dir === -1 && currentPage > 1) currentPage--;
+        showPage(currentPage);
+    }
+
+    function goToPage(num) {
+        currentPage = num;
+        showPage(currentPage);
+    }
+
+    // Keyboard support
+    document.addEventListener('keydown', (e) => {
+        if(e.key === "ArrowRight") changePage(1);
+        if(e.key === "ArrowLeft") changePage(-1);
+    });
+
+    // Initial load
+    showPage(currentPage);
+</script>
+
+</body>
+</html>
